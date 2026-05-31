@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epizootiologia UAA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Quicksand',sans-serif;background:linear-gradient(135deg,#FFF9C4 0%,#FFF176 30%,#FFEE58 60%,#FDD835 100%);min-height:100vh;overflow-x:hidden}
+.flower{position:fixed;pointer-events:none;z-index:0;opacity:.12;font-size:3rem;animation:ff 6s ease-in-out infinite}
+.flower:nth-child(1){top:5%;left:3%;font-size:4rem}.flower:nth-child(2){top:15%;right:5%;animation-delay:1s;font-size:3.5rem}
+.flower:nth-child(3){top:40%;left:2%;animation-delay:2s}.flower:nth-child(4){top:60%;right:3%;animation-delay:.5s;font-size:3.8rem}
+.flower:nth-child(5){top:80%;left:5%;animation-delay:1.5s}.flower:nth-child(6){top:25%;left:50%;animation-delay:3s;font-size:2.5rem}
+.flower:nth-child(7){bottom:10%;right:10%;animation-delay:2.5s;font-size:4.5rem}.flower:nth-child(8){top:70%;left:40%;animation-delay:4s;font-size:2rem}
+@keyframes ff{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-15px) rotate(10deg)}}
+.container{max-width:920px;margin:0 auto;padding:20px;position:relative;z-index:1}
+header{text-align:center;padding:25px 0 10px}
+header h1{font-size:2rem;color:#E65100;text-shadow:1px 1px 2px rgba(0,0,0,.1)}
+header p{color:#795548;font-size:.95rem;font-weight:500}
+.tabs{display:flex;justify-content:center;gap:0;margin:18px 0 15px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 3px 12px rgba(255,160,0,.2);max-width:340px;margin-left:auto;margin-right:auto}
+.tab-btn{flex:1;padding:11px 20px;border:none;background:transparent;font-family:'Quicksand',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;color:#795548;transition:all .3s}
+.tab-btn.active{background:#FF8F00;color:#fff}
+.tab-content{display:none}.tab-content.active{display:block}
+.search-box{display:flex;align-items:center;background:#fff;border-radius:50px;box-shadow:0 4px 20px rgba(255,160,0,.25);padding:5px 20px;border:3px solid #FFB300;transition:all .3s;margin-bottom:10px}
+.search-box:focus-within{border-color:#FF8F00;box-shadow:0 4px 25px rgba(255,143,0,.35)}
+.search-box svg{width:22px;height:22px;fill:#FFB300;flex-shrink:0}
+.search-box input{flex:1;border:none;outline:none;padding:10px 12px;font-size:1rem;font-family:'Quicksand',sans-serif;font-weight:500;color:#4E342E;background:transparent}
+.search-box input::placeholder{color:#BCAAA4}
+.filter-tabs{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.filter-tab{padding:5px 14px;border-radius:18px;border:2px solid #FFB300;background:#fff;color:#E65100;font-weight:600;font-family:'Quicksand',sans-serif;cursor:pointer;transition:all .3s;font-size:.82rem}
+.filter-tab:hover,.filter-tab.active{background:#FFB300;color:#fff}
+.results-count{text-align:center;color:#795548;font-weight:600;margin:8px 0;font-size:.9rem}
+.q-card{background:#FFFDE7;border-radius:14px;border:2px solid #FFD54F;overflow:hidden;cursor:pointer;transition:all .3s;box-shadow:0 2px 8px rgba(255,193,7,.15);margin-bottom:10px}
+.q-card:hover{border-color:#FFB300;box-shadow:0 4px 16px rgba(255,160,0,.25);transform:translateY(-1px)}
+.q-header{padding:14px 18px;display:flex;align-items:flex-start;gap:10px}
+.q-badge{flex-shrink:0;color:#fff;font-weight:700;font-size:.65rem;padding:3px 8px;border-radius:10px;white-space:nowrap;margin-top:2px;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.q-badge.cpa{background:#E65100}.q-badge.vig{background:#1565C0}.q-badge.omsa{background:#2E7D32}.q-badge.sen{background:#6A1B9A}.q-badge.ley{background:#5D4037}.q-badge.mov{background:#00838F}.q-badge.traz{background:#AD1457}.q-badge.diag{background:#283593}
+.q-num{flex-shrink:0;background:#FFD54F;color:#E65100;font-weight:700;font-size:.75rem;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.q-text{flex:1;color:#4E342E;font-size:.9rem;font-weight:500;line-height:1.45}
+.q-answer{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.q-card.open .q-answer{max-height:320px}
+.q-ans-inner{padding:0 18px 14px;border-top:2px dashed #FFD54F;margin:0 14px;padding-top:12px}
+.ans-label{font-size:.72rem;font-weight:700;color:#FF8F00;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.ans-text{font-size:1rem;font-weight:700;color:#2E7D32;line-height:1.4}
+.exam-start{text-align:center;padding:40px 20px}
+.exam-start p{color:#4E342E;font-size:1.05rem;margin-bottom:20px;line-height:1.5}
+.btn{padding:12px 32px;border:none;border-radius:30px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s}
+.btn-primary{background:#FF8F00;color:#fff;box-shadow:0 4px 15px rgba(255,143,0,.3)}
+.btn-primary:hover{background:#E65100;transform:translateY(-2px)}
+.btn-secondary{background:#fff;color:#FF8F00;border:2px solid #FF8F00;margin-left:8px}
+.btn-secondary:hover{background:#FFF3E0}
+.exam-progress{text-align:center;color:#795548;font-weight:600;font-size:.9rem;margin-bottom:12px}
+.progress-bar{height:8px;background:#FFE082;border-radius:4px;margin-bottom:18px;overflow:hidden}
+.progress-fill{height:100%;background:#FF8F00;border-radius:4px;transition:width .4s}
+.exam-q{background:#FFFDE7;border-radius:16px;border:2px solid #FFD54F;padding:22px;box-shadow:0 3px 12px rgba(255,193,7,.15);margin-bottom:15px}
+.exam-q-text{color:#4E342E;font-size:1.05rem;font-weight:600;line-height:1.5;margin-bottom:16px}
+.exam-opts{display:flex;flex-direction:column;gap:10px}
+.exam-opt{padding:14px 18px;border:2px solid #FFD54F;border-radius:12px;background:#fff;cursor:pointer;font-family:'Quicksand',sans-serif;font-size:.95rem;font-weight:500;color:#4E342E;transition:all .2s;text-align:left}
+.exam-opt:hover{border-color:#FFB300;background:#FFF8E1}
+.exam-opt.selected{border-color:#FF8F00;background:#FFF3E0;font-weight:700}
+.exam-opt.correct{border-color:#2E7D32;background:#E8F5E9;color:#2E7D32;font-weight:700}
+.exam-opt.wrong{border-color:#C62828;background:#FFEBEE;color:#C62828;font-weight:700}
+.exam-opt.missed{border-color:#2E7D32;background:#E8F5E9;color:#2E7D32;font-weight:600;border-style:dashed}
+.exam-nav{display:flex;justify-content:flex-end;margin-top:15px}
+.results-panel{text-align:center;padding:30px 0}
+.score-circle{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:2.5rem;font-weight:700;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.score-circle.high{background:linear-gradient(135deg,#43A047,#2E7D32)}.score-circle.mid{background:linear-gradient(135deg,#FFB300,#FF8F00)}.score-circle.low{background:linear-gradient(135deg,#E53935,#C62828)}
+.score-label{color:#795548;font-weight:600;font-size:1rem;margin-bottom:20px}
+.review-title{color:#E65100;font-weight:700;font-size:1.1rem;margin:25px 0 12px;text-align:left}
+.no-res{text-align:center;padding:40px 20px;color:#795548}
+@media(max-width:600px){header h1{font-size:1.4rem}.q-header{padding:10px 12px;gap:6px}.q-text{font-size:.84rem}.exam-q-text{font-size:.95rem}}
+</style>
+</head>
+<body>
+<div class="flower">🌸</div><div class="flower">🌼</div><div class="flower">🌺</div><div class="flower">🌻</div>
+<div class="flower">🌷</div><div class="flower">🌸</div><div class="flower">🌼</div><div class="flower">🌺</div>
+<div class="container">
+<header>
+<h1>🌸 Epizootiologia 🌸</h1>
+<p>Banco de Preguntas &mdash; UAA MVZ</p>
+</header>
+<div class="tabs">
+<button class="tab-btn active" onclick="switchTab('study')">Estudio</button>
+<button class="tab-btn" onclick="switchTab('exam')">Examen</button>
+</div>
+
+<!-- ============ STUDY TAB ============ -->
+<div class="tab-content active" id="tab-study">
+<div class="search-box">
+<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+<input type="text" id="sInput" placeholder="Buscar por palabra clave..." autocomplete="off" oninput="renderStudy()">
+</div>
+<div class="filter-tabs">
+<button class="filter-tab active" data-f="all" onclick="setFilter(this)">Todas</button>
+<button class="filter-tab" data-f="cpa" onclick="setFilter(this)">CPA</button>
+<button class="filter-tab" data-f="vig" onclick="setFilter(this)">Vigilancia y Notificacion</button>
+<button class="filter-tab" data-f="omsa" onclick="setFilter(this)">OMSA</button>
+<button class="filter-tab" data-f="sen" onclick="setFilter(this)">SENASICA / SIVE</button>
+<button class="filter-tab" data-f="ley" onclick="setFilter(this)">Marco Legal y NOM-051</button>
+<button class="filter-tab" data-f="mov" onclick="setFilter(this)">Movilizacion por Especie</button>
+<button class="filter-tab" data-f="traz" onclick="setFilter(this)">Trazabilidad</button>
+<button class="filter-tab" data-f="diag" onclick="setFilter(this)">Pruebas Diagnosticas</button>
+</div>
+<div class="results-count" id="sCount"></div>
+<div id="sList"></div>
+</div>
+
+<!-- ============ EXAM TAB ============ -->
+<div class="tab-content" id="tab-exam">
+<div id="examArea"></div>
+</div>
+</div>
+
+<script>
+const Q=[
+// ===== CPA (12) =====
+{c:"cpa",q:"¿Que significa CPA?",a:"Comision Mexico-Estados Unidos para la Prevencion de la Fiebre Aftosa y otras Enfermedades Exoticas de los Animales",b:"Comision de Protección Agropecuaria",d:"Centro de Prevencion Animal"},
+{c:"cpa",q:"¿En que ano se creo la CPA?",a:"En 1947",b:"En 1924",d:"En 1985"},
+{c:"cpa",q:"¿Cual es la mision de la CPA?",a:"Proteger a las especies animales terrestres y acuicolas de enfermedades y plagas exoticas, emergentes o reemergentes",b:"Vigilar el bienestar de animales de compania en zonas urbanas",d:"Promover la exportacion de productos pecuarios mexicanos"},
+{c:"cpa",q:"¿Quien es el director general actual de la CPA?",a:"Dr. Armando Garcia Lopez",b:"Dr. Laureano Vazquez Mendoza",d:"Dr. Julio Garcia Aguilar"},
+{c:"cpa",q:"¿En cuantas regiones esta dividida la CPA?",a:"8 regiones",b:"5 regiones",d:"12 regiones"},
+{c:"cpa",q:"¿Que estados conforman la region IV de la CPA?",a:"Colima, Jalisco, Michoacan, Nayarit y Aguascalientes",b:"Sonora, Sinaloa, Baja California y Chihuahua",d:"Veracruz, Tabasco, Chiapas y Oaxaca"},
+{c:"cpa",q:"¿Quien dirige la region IV de la CPA?",a:"Dr. Laureano Vazquez Mendoza",b:"Dr. Armando Garcia Lopez",d:"Dr. Jose Luis Bravo"},
+{c:"cpa",q:"¿Que tipo de vigilancia realiza la CPA?",a:"Vigilancia epidemiologica (activa y pasiva)",b:"Solo vigilancia activa de tipo militar",d:"Vigilancia genetica de razas puras"},
+{c:"cpa",q:"¿Que es DINESA?",a:"Dispositivo Nacional de Emergencia de Sanidad Animal",b:"Direccion Nacional de Estudios Sanitarios",d:"Departamento de Investigacion en Enfermedades Salvajes"},
+{c:"cpa",q:"¿Que funcion clave tiene la CPA respecto a planes?",a:"Elaboracion y actualizacion de planes de emergencia, control y erradicacion de enfermedades exoticas",b:"Aprobar la importacion de alimentos balanceados",d:"Otorgar permisos sanitarios a rastros municipales"},
+{c:"cpa",q:"¿Que es una enfermedad exotica?",a:"Una enfermedad que no esta presente en el pais y puede ser introducida desde el exterior",b:"Una enfermedad rara en animales silvestres unicamente",d:"Una enfermedad estacional que aparece solo en invierno"},
+{c:"cpa",q:"¿Que dependencias forman parte de la vigilancia epidemiologica junto con la CPA?",a:"La Direccion General de Inspeccion Fitosanitaria y las OISA en puertos y fronteras",b:"Solo los rastros municipales y las clinicas privadas",d:"Las universidades y los colegios de medicos veterinarios"},
+// ===== VIGILANCIA Y NOTIFICACION (13) =====
+{c:"vig",q:"¿Que es la vigilancia epidemiologica?",a:"Conjunto de procedimientos aplicados para el control de las enfermedades dentro de un estado, pais o region",b:"Tratamiento individual de animales enfermos en clinica",d:"Aplicacion de vacunas obligatorias en hatos privados"},
+{c:"vig",q:"¿Cuales son los dos tipos de vigilancia epidemiologica?",a:"Activa y pasiva",b:"Primaria y secundaria",d:"Interna y externa"},
+{c:"vig",q:"¿En que consiste la vigilancia pasiva?",a:"En la notificacion por parte de productores, MVZ u otros actores cuando sospechan de una enfermedad",b:"En la busqueda rutinaria y planificada de casos por las autoridades",d:"En la aplicacion preventiva de antibioticos en hatos"},
+{c:"vig",q:"¿En que consiste la vigilancia activa?",a:"En busqueda planificada y sistematica de la enfermedad por parte de las autoridades sanitarias",b:"En la espera pasiva de reportes ciudadanos",d:"En la aplicacion de cuarentenas voluntarias"},
+{c:"vig",q:"¿Donde se publica la lista de enfermedades de notificacion obligatoria?",a:"En el Diario Oficial de la Federacion (DOF)",b:"En el periodico mural de cada granja",d:"En la pagina web de la OMS"},
+{c:"vig",q:"¿Como se caracteriza el Grupo 1 de la lista de enfermedades de notificacion obligatoria?",a:"Enfermedades y plagas exoticas, NO presentes en Mexico, que por su rapida diseminacion afectan a la poblacion animal y a la salud publica",b:"Enfermedades endemicas presentes con riesgo menor",d:"Enfermedades zoonoticas restringidas a fauna silvestre"},
+{c:"vig",q:"¿Como se caracteriza el Grupo 2 de la lista de enfermedades de notificacion obligatoria?",a:"Enfermedades y plagas endemicas transmisibles, presentes en Mexico, con efectos significativos en la poblacion animal, el comercio internacional y la salud publica",b:"Enfermedades exoticas no presentes en el pais",d:"Enfermedades unicamente de comercio nacional menor"},
+{c:"vig",q:"¿Como se caracteriza el Grupo 3 de la lista de enfermedades de notificacion obligatoria?",a:"Enfermedades y plagas endemicas presentes en Mexico que representan un riesgo menor desde el punto de vista epidemiologico, economico y sanitario",b:"Enfermedades exoticas con alto riesgo",d:"Enfermedades de notificacion solo intra-granja"},
+{c:"vig",q:"¿A quien debe notificarse una enfermedad sospechosa?",a:"A la CPA, SENASICA, representaciones estatales de la SADER, OISAs, uniones ganaderas, asociaciones ganaderas y laboratorios de diagnostico",b:"Unicamente al medico veterinario tratante del rancho",d:"Solo a la presidencia municipal del lugar"},
+{c:"vig",q:"¿Cual es una razon frecuente por la que NO se notifica?",a:"Desconocimiento de a quien notificar, temor a cuarentenas, evidenciarse ante agremiados o experiencias negativas previas",b:"Porque no es obligatorio",d:"Porque las enfermedades exoticas no existen"},
+{c:"vig",q:"¿Que principio resume la obligatoriedad de notificar?",a:"El desconocimiento de la ley no exime de responsabilidades",b:"La notificacion es opcional para productores pequenos",d:"Solo los grandes productores deben notificar"},
+{c:"vig",q:"¿Que consecuencias tiene NO notificar?",a:"Danos irreversibles por epidemias no detectadas oportunamente",b:"Ninguna, siempre que el animal se sacrifique",d:"Solo perdidas economicas individuales del productor"},
+{c:"vig",q:"¿Que es un punto de contacto en vigilancia epidemiologica?",a:"Sitio o persona donde se capacita y difunde informacion para promover la notificacion",b:"Un punto donde se cobra por dar informacion sanitaria",d:"Un local exclusivo de venta de farmacos veterinarios"},
+// ===== OMSA (10) =====
+{c:"omsa",q:"¿En que ano se fundo la OMSA (antes OIE)?",a:"En 1924",b:"En 1947",d:"En 2003"},
+{c:"omsa",q:"¿Donde tiene su sede la OMSA?",a:"En Paris, Francia",b:"En Ginebra, Suiza",d:"En Roma, Italia"},
+{c:"omsa",q:"¿Como se llamaba antes la OMSA?",a:"Oficina Internacional de Epizootias (OIE)",b:"Organizacion Panamericana de Sanidad",d:"Federacion Mundial de Veterinarios"},
+{c:"omsa",q:"¿En que ano la OIE cambio de nombre a OMSA?",a:"En 2003",b:"En 1985",d:"En 2018"},
+{c:"omsa",q:"¿Cual es la mision declarada de la OMSA?",a:"Mejorar la sanidad y el bienestar de los animales en todo el mundo",b:"Comercializar productos veterinarios a nivel global",d:"Capacitar exclusivamente a inspectores fronterizos"},
+{c:"omsa",q:"¿Cual es uno de los objetivos principales de la OMSA?",a:"Recopilar, analizar y difundir la informacion cientifica veterinaria",b:"Producir vacunas comerciales para venta directa",d:"Otorgar licencias para clinicas veterinarias privadas"},
+{c:"omsa",q:"¿Que enfoque integrador promueve la OMSA?",a:"El enfoque Una sola salud (One Health)",b:"El enfoque exclusivamente animal",d:"El enfoque puramente ambiental"},
+{c:"omsa",q:"¿Que iniciativa global lidera la OMSA?",a:"La lucha contra la resistencia a los antimicrobianos",b:"La promocion del comercio de carne procesada",d:"La regulacion del mercado de pieles exoticas"},
+{c:"omsa",q:"¿Que compromiso adquiere cada pais miembro de la OMSA?",a:"Declarar las enfermedades de los animales que detecta en su territorio",b:"Aportar el 50% de sus ingresos pecuarios",d:"Aceptar la cuarentena de cualquier animal exportado"},
+{c:"omsa",q:"¿Que tipo de reglas elabora la OMSA para el comercio internacional?",a:"Reglas sanitarias aplicables a los intercambios de animales y productos de origen animal",b:"Reglas arancelarias para granos y forrajes",d:"Normas exclusivas para el transporte aereo de mascotas"},
+// ===== SENASICA / SIVE (12) =====
+{c:"sen",q:"¿Que significa SENASICA?",a:"Servicio Nacional de Sanidad, Inocuidad y Calidad Agroalimentaria",b:"Sistema Estatal de Sanidad Animal Internacional",d:"Secretaria Nacional de Sanidad Agroindustrial"},
+{c:"sen",q:"¿De que secretaria depende el SENASICA?",a:"De la SADER (Secretaria de Agricultura y Desarrollo Rural)",b:"De la SEMARNAT",d:"De la Secretaria de Salud"},
+{c:"sen",q:"¿Que significa SIVE?",a:"Sistema Nacional de Vigilancia Epidemiologica",b:"Sistema de Inspeccion Veterinaria Estatal",d:"Sociedad Internacional de Veterinarios Exportadores"},
+{c:"sen",q:"¿Cual es el objetivo del SIVE?",a:"Monitorear el comportamiento de las enfermedades y plagas de los animales terrestres y acuaticos",b:"Vacunar a todos los animales del pais",d:"Comercializar productos pecuarios certificados"},
+{c:"sen",q:"¿Que funcion tiene el Centro Nacional de Servicios de Diagnostico en Salud Animal?",a:"Servir como laboratorio nacional de referencia para el diagnostico de enfermedades animales",b:"Capacitar inspectores en aduanas",d:"Producir vacunas comerciales para mascotas"},
+{c:"sen",q:"¿Que son las OISAs?",a:"Oficinas de Inspeccion en Sanidad Agropecuaria, ubicadas en puertos y fronteras",b:"Oficinas Internacionales de Sanidad Animal",d:"Organismos Independientes de Sanidad Acuicola"},
+{c:"sen",q:"¿Donde operan principalmente las OISAs?",a:"En puertos maritimos y fronteras del pais",b:"Solo en clinicas privadas urbanas",d:"Dentro de las universidades agropecuarias"},
+{c:"sen",q:"¿Cual es una funcion principal de la SADER?",a:"Proponer y coordinar politicas y estrategias agroalimentarias en el campo mexicano",b:"Operar laboratorios privados de diagnostico",d:"Otorgar certificados sanitarios a productos importados"},
+{c:"sen",q:"¿Cual es una actividad clave del SENASICA?",a:"Mantener y mejorar el estatus zoosanitario del pais mediante prevencion, control y erradicacion de plagas y enfermedades",b:"Otorgar permisos de caza de fauna silvestre",d:"Establecer aranceles a productos pecuarios"},
+{c:"sen",q:"¿En cuantos grupos clasifica el SIVE las enfermedades que monitorea?",a:"En 3 grupos (exoticas, endemicas transmisibles y endemicas de riesgo menor)",b:"En 5 grupos por especie animal",d:"En 2 grupos (graves y leves)"},
+{c:"sen",q:"¿Que formato se utiliza para reportar sospechas al SIVE?",a:"Formato SIVE-01",b:"Formato OMSA-A",d:"Formato CPA-100"},
+{c:"sen",q:"¿Cual es la diferencia clave entre OMSA, SADER y SENASICA?",a:"OMSA es internacional, SADER y SENASICA son nacionales (SADER define politicas y SENASICA opera la sanidad y la inocuidad)",b:"Las tres son organismos internacionales",d:"Las tres son organismos privados sin atribuciones legales"},
+// ===== MARCO LEGAL Y NOM-051 (10) =====
+{c:"ley",q:"¿Cual es la ley federal que rige la sanidad animal en Mexico?",a:"La Ley Federal de Sanidad Animal (LFSA)",b:"La Ley General de Salud",d:"El Codigo Civil Federal"},
+{c:"ley",q:"¿Que articulos del Capitulo IV de la LFSA aborda la vigilancia epidemiologica?",a:"Articulos 160 y 161, fracciones I a VII",b:"Articulos 1 a 10",d:"Articulos 200 a 250"},
+{c:"ley",q:"¿Que importancia tiene el reglamento de la LFSA?",a:"Sin la ley no hay fundamento legal y sin el reglamento no sabriamos como aplicarla",b:"El reglamento es opcional",d:"El reglamento sustituye a la ley"},
+{c:"ley",q:"¿Cuantos instrumentos legales operan el sistema de vigilancia?",a:"4 instrumentos: LFSA, Reglamento, NOMs y formatos",b:"2 instrumentos",d:"6 instrumentos"},
+{c:"ley",q:"¿Que NOM regula el trato humanitario en la movilizacion de animales?",a:"NOM-051-ZOO-1995",b:"NOM-001-SSA",d:"NOM-024-ZOO-2010"},
+{c:"ley",q:"¿Cuales son las cuatro consideraciones de la NOM-051?",a:"Mejores condiciones de bienestar, disminucion del estres, disminucion de traumatismos y diseno de sistemas adecuados de arreo y vehiculos",b:"Velocidad maxima de transporte, costo del flete y horarios",d:"Pedigri del animal, color de la jaula y peso del conductor"},
+{c:"ley",q:"¿Cual es el objetivo de la NOM-051?",a:"Establecer sistemas de movilizacion de animales que disminuyan su sufrimiento y eviten tensiones durante el proceso",b:"Regular la matanza en rastros",d:"Establecer cuotas de exportacion de ganado"},
+{c:"ley",q:"¿Cuales son los cuatro requisitos generales de movilizacion segun NOM-051?",a:"Animales, Manejo, Vehiculos/contenedores/jaulas, y Transportistas/recorrido/documentacion",b:"Velocidad, ruta, combustible y peaje",d:"Vacunacion, identificacion, registro y subasta"},
+{c:"ley",q:"¿Que se debe hacer si un vehiculo se detiene por causa de fuerza mayor durante el traslado?",a:"Solicitar inmediatamente un reemplazo de vehiculo",b:"Sacrificar a los animales en el lugar",d:"Esperar 48 horas sin notificar"},
+{c:"ley",q:"¿Como debe ser el manejo en los puntos de inspeccion sanitaria?",a:"Los tramites deben realizarse de manera agil porque el periodo de espera afecta la condicion de los animales",b:"Pueden tomar hasta 72 horas",d:"Es opcional pasar por inspeccion"},
+// ===== MOVILIZACION POR ESPECIE (21) =====
+{c:"mov",q:"¿Que especies cubre la movilizacion particular de la NOM-051?",a:"Aves domesticas, pollos/gallinas, bovinos, ovinos/caprinos, porcinos, equinos, perros/gatos, fauna silvestre y abejas",b:"Unicamente bovinos y porcinos",d:"Solo aves y abejas"},
+{c:"mov",q:"¿Cuantos pollitos como maximo van por caja en movilizacion terrestre?",a:"No mas de 100 pollitos por caja",b:"No mas de 50 pollitos por caja",d:"Hasta 200 pollitos por caja"},
+{c:"mov",q:"¿Cuantos pollitos como maximo viajan por caja en movilizacion aerea?",a:"Maximo 85 pollitos por caja",b:"Maximo 150 pollitos por caja",d:"Maximo 30 pollitos por caja"},
+{c:"mov",q:"¿Cuales son las dimensiones minimas de la caja para pollitos?",a:"56 x 46 x 15 cm",b:"100 x 80 x 30 cm",d:"30 x 20 x 10 cm"},
+{c:"mov",q:"¿Por cuanto tiempo NO se recomienda movilizar pollitos recien nacidos?",a:"Por periodos mayores a 16 horas",b:"Por menos de 2 horas",d:"Por mas de 1 hora"},
+{c:"mov",q:"¿Cuantas gallinas adultas (promedio 2.5 kg) como maximo van por jaula?",a:"No mas de 10 gallinas por jaula",b:"No mas de 25 gallinas por jaula",d:"No mas de 50 gallinas por jaula"},
+{c:"mov",q:"¿Cuales son las dimensiones de la jaula para gallinas?",a:"96 cm de largo, 57 cm de ancho y 23-26 cm de altura libre interior",b:"200 x 100 x 50 cm",d:"40 x 30 x 20 cm"},
+{c:"mov",q:"¿Como se transportan las colmenas pobladas?",a:"Con tapas de viaje y piqueras cerradas, o con piqueras abiertas cubriendo el conjunto con una malla resistente",b:"En cajas hermeticas sin ventilacion",d:"Sin proteccion alguna durante el dia"},
+{c:"mov",q:"¿Cada cuanto tiempo deben tener periodos de descanso los bovinos durante el traslado?",a:"Cada 12 horas de transporte, con descansos de aproximadamente 3 horas",b:"Solo cada 24 horas",d:"Cada 30 minutos"},
+{c:"mov",q:"¿Cual es el tiempo maximo de movilizacion para vacas gestantes en los primeros dos tercios de gestacion?",a:"8 horas maximo",b:"24 horas maximo",d:"No hay limite si se les da agua"},
+{c:"mov",q:"¿Que espacio de altura interior debe tener el vehiculo respecto a la cruz de los bovinos?",a:"Aproximadamente un tercio mas alto que la altura promedio a la cruz",b:"Igual a la altura del animal",d:"La mitad de la altura del animal"},
+{c:"mov",q:"¿Cual es el tiempo maximo de movilizacion de ovinos y caprinos?",a:"No mas de 18 horas, con descansos de al menos 2 horas (incisos 4.2.13 y 4.2.14)",b:"Hasta 36 horas sin descanso",d:"Maximo 4 horas continuas"},
+{c:"mov",q:"¿Cada cuantas horas deben recibir agua y alimento corderos y cabritos durante el traslado?",a:"Cada 8 horas",b:"Cada 24 horas",d:"Solo al inicio del viaje"},
+{c:"mov",q:"¿Cual es la altura minima del vehiculo para ovinos y caprinos?",a:"1.10 m",b:"2.00 m",d:"60 cm"},
+{c:"mov",q:"¿Que tipo de baston esta prohibido para ovinos y caprinos?",a:"El baston electrico",b:"El baston de madera",d:"El baston con bandera"},
+{c:"mov",q:"¿Como deben movilizarse los ovinos machos?",a:"Individualmente; si pertenecen al mismo hato pueden viajar en grupo",b:"Siempre en grupos de minimo 20",d:"Mezclados con hembras y crias"},
+{c:"mov",q:"¿Cual es el tiempo maximo de movilizacion para porcinos?",a:"20 horas",b:"48 horas",d:"6 horas"},
+{c:"mov",q:"¿Que tiempo maximo puede estar el vehiculo estacionado con porcinos bajo la sombra?",a:"Por periodos que no excederan 1 hora",b:"Hasta 8 horas",d:"No hay limite"},
+{c:"mov",q:"¿Como deben ser las tiras antideslizantes en el piso del camion para porcinos?",a:"Tiras de metal con bordes redondeados, de 2-3 cm de alto, fijas y que corran a lo ancho y largo del camion",b:"Tiras de plastico sueltas",d:"Sin tiras, piso liso"},
+{c:"mov",q:"¿Que debe retirarse a los equinos antes de su transporte?",a:"Las herraduras de los cuatro cascos",b:"Las crines y la cola",d:"La identificacion microchip"},
+{c:"mov",q:"¿Que altura minima debe tener el vehiculo por encima de la cruz de los equinos mas altos?",a:"75 cm por encima de la cruz",b:"10 cm por encima",d:"2 m por encima"},
+// ===== TRAZABILIDAD (12) =====
+{c:"traz",q:"¿Que es la trazabilidad?",a:"Conjunto de acciones, medidas y procedimientos tecnicos que permiten identificar y registrar cada producto desde su nacimiento hasta el final de la cadena de comercializacion",b:"Un tipo de marcaje genetico exclusivo",d:"El cobro de impuestos en aduanas"},
+{c:"traz",q:"¿Cuales son los tres tipos de trazabilidad?",a:"Trazabilidad hacia atras, trazabilidad interna y trazabilidad hacia adelante",b:"Trazabilidad fisica, quimica y biologica",d:"Trazabilidad nacional, internacional y regional"},
+{c:"traz",q:"¿Que es la trazabilidad hacia atras?",a:"La capacidad de identificar el origen de un producto o sus insumos",b:"Saber a que cliente final se vendio el producto",d:"Documentar solo los procesos internos de la empresa"},
+{c:"traz",q:"¿Que es la trazabilidad interna?",a:"El seguimiento dentro de la propia empresa: como se transforman, almacenan, manipulan y controlan los productos",b:"Identificar el origen externo de los insumos",d:"Saber a quien se vendio el producto final"},
+{c:"traz",q:"¿Que es la trazabilidad hacia adelante?",a:"La capacidad de conocer a quien se le vendio o distribuyo un producto o sus derivados",b:"Identificar el origen historico del animal",d:"Documentar los procesos al interior del rastro"},
+{c:"traz",q:"¿Cual es un beneficio de la trazabilidad para las empresas?",a:"Facilita la localizacion, inmovilizacion y retiro del mercado de productos contaminados",b:"Reduce automaticamente los impuestos",d:"Elimina la necesidad de control sanitario"},
+{c:"traz",q:"¿Cual es un beneficio de la trazabilidad para los consumidores?",a:"Garantiza que ante cualquier emergencia sanitaria se tomaran las medidas necesarias y aporta mayor confianza",b:"Reduce el precio de venta al publico",d:"Permite reclamar siempre al productor original"},
+{c:"traz",q:"¿Que es la rastreabilidad?",a:"Acciones tecnicas que se utilizan para determinar mediante investigaciones de campo y analisis de registros el origen de un problema zoosanitario y su posible diseminacion",b:"Otro nombre para la trazabilidad hacia atras",d:"Un sistema de marcaje genetico molecular"},
+{c:"traz",q:"¿Cuando se activa la rastreabilidad?",a:"Cuando hay un problema (por ejemplo, contaminacion o brote)",b:"Constantemente en toda la cadena",d:"Solo al inicio de cada temporada"},
+{c:"traz",q:"¿Cual es la diferencia entre trazabilidad y rastreabilidad?",a:"La trazabilidad es seguir el rastro del producto en toda la cadena; la rastreabilidad es seguir el rastro dejado por la trazabilidad cuando se busca el origen de un problema",b:"Son sinonimos exactos",d:"La trazabilidad es internacional y la rastreabilidad es nacional"},
+{c:"traz",q:"Ejemplo tipico de trazabilidad hacia adelante:",a:"Saber a que supermercados, clientes o distribuidores se envio un lote especifico de leche",b:"Saber de que granja vino el ingrediente",d:"Identificar como se proceso el animal dentro del rastro"},
+{c:"traz",q:"¿Por que es importante la trazabilidad hacia atras en produccion animal?",a:"Permite identificar el origen de un problema primario (contaminacion o enfermedad) y aplicar medidas correctivas en el punto exacto evitando que se repita",b:"Reduce los costos de produccion",d:"Permite duplicar las ventas internacionales"},
+// ===== PRUEBAS DIAGNOSTICAS (10) =====
+{c:"diag",q:"¿Que es una prueba diagnostica?",a:"Procedimiento para determinar el estado de salud o enfermedad de un individuo o poblacion",b:"Tratamiento curativo de enfermedades infecciosas",d:"Estrategia para promover el bienestar animal"},
+{c:"diag",q:"¿Cuales son las cinco caracteristicas ideales de una prueba diagnostica?",a:"Simple, rapida, confiable, exacta y economica",b:"Costosa, lenta, compleja, manual e individualizada",d:"Solo confiable y exacta"},
+{c:"diag",q:"¿Que es la sensibilidad de una prueba diagnostica?",a:"La capacidad de la prueba para dar positivos entre los animales infectados (detecta verdaderos positivos)",b:"La capacidad de identificar animales sanos",d:"La rapidez con la que se ejecuta"},
+{c:"diag",q:"¿Que es la especificidad de una prueba diagnostica?",a:"La capacidad de la prueba para dar negativos entre los animales sanos (detecta verdaderos negativos)",b:"La capacidad de detectar enfermos",d:"El costo de la prueba por animal"},
+{c:"diag",q:"¿Cual es la formula de la sensibilidad?",a:"Sensibilidad = VP / (VP + FN), o a / (a+c) en la tabla 2x2",b:"Sensibilidad = VN / (VN + FP)",d:"Sensibilidad = (VP + VN) / Total"},
+{c:"diag",q:"¿Cual es la formula de la especificidad?",a:"Especificidad = VN / (VN + FP), o d / (b+d) en la tabla 2x2",b:"Especificidad = VP / (VP + FN)",d:"Especificidad = FP / (VP + FP)"},
+{c:"diag",q:"En la tabla 2x2, ¿que representa la celda 'a'?",a:"Animales enfermos con resultado positivo (verdaderos positivos)",b:"Animales sanos con resultado positivo (falsos positivos)",d:"Animales sanos con resultado negativo (verdaderos negativos)"},
+{c:"diag",q:"En la tabla 2x2, ¿que representa la celda 'b'?",a:"Animales sanos con resultado positivo (falsos positivos)",b:"Animales enfermos con resultado positivo (verdaderos positivos)",d:"Animales enfermos con resultado negativo (falsos negativos)"},
+{c:"diag",q:"En el caso clinico de cisticercosis, ¿que prueba se uso como patron de oro (gold standard)?",a:"La necropsia",b:"La prueba ELISA",d:"La PCR"},
+{c:"diag",q:"Si una prueba ELISA tiene 41% de sensibilidad y 76% de especificidad, ¿que se concluye?",a:"Tiene desempeno limitado para detectar infectados pero es moderadamente mejor identificando sanos",b:"Es excelente para detectar tanto enfermos como sanos",d:"No tiene utilidad clinica de ningun tipo"},
+];
+
+const catNames={cpa:"CPA",vig:"Vigilancia y Notificacion",omsa:"OMSA",sen:"SENASICA / SIVE",ley:"Marco Legal y NOM-051",mov:"Movilizacion por Especie",traz:"Trazabilidad",diag:"Pruebas Diagnosticas"};
+let studyFilter='all';
+
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9\s]/g," ")}
+
+function renderStudy(){
+const term=norm(document.getElementById('sInput').value.trim());
+let f=Q.map((x,i)=>({...x,i:i+1}));
+if(studyFilter!=='all') f=f.filter(x=>x.c===studyFilter);
+if(term.length>0){const w=term.split(/\s+/).filter(x=>x);f=f.filter(x=>{const t=norm(x.q+" "+x.a);return w.every(v=>t.includes(v))})}
+document.getElementById('sCount').textContent=f.length+' pregunta'+(f.length!==1?'s':'')+' encontrada'+(f.length!==1?'s':'');
+if(!f.length){document.getElementById('sList').innerHTML='<div class="no-res"><p>🌻 No se encontraron preguntas</p></div>';return}
+document.getElementById('sList').innerHTML=f.map(x=>`<div class="q-card" onclick="this.classList.toggle('open')"><div class="q-header"><span class="q-badge ${x.c}">${catNames[x.c]}</span><span class="q-num">${x.i}</span><span class="q-text">${hl(x.q,term)}</span></div><div class="q-answer"><div class="q-ans-inner"><div class="ans-label">Respuesta correcta</div><div class="ans-text">${hl(x.a,term)}</div></div></div></div>`).join('')}
+
+function hl(t,s){if(!s)return t;const w=s.split(/\s+/).filter(x=>x.length>1);if(!w.length)return t;let r=t;w.forEach(v=>{const re=new RegExp(`(${v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi');r=r.replace(re,'<mark style="background:#FFD54F;padding:1px 2px;border-radius:3px">$1</mark>')});return r}
+
+function setFilter(el){document.querySelectorAll('.filter-tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');studyFilter=el.dataset.f;renderStudy()}
+
+let examQs=[],examIdx=0,examAnswers=[];
+
+function switchTab(t){
+document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+if(t==='study'){document.querySelectorAll('.tab-btn')[0].classList.add('active');document.getElementById('tab-study').classList.add('active')}
+else{document.querySelectorAll('.tab-btn')[1].classList.add('active');document.getElementById('tab-exam').classList.add('active');showExamStart()}
+}
+
+function showExamStart(){
+document.getElementById('examArea').innerHTML=`<div class="exam-start"><h2 style="color:#E65100;margin-bottom:12px">📝 Examen de Practica</h2><p>Se seleccionaran <strong>20 preguntas al azar</strong> del banco de 100 preguntas.<br>Cada pregunta tiene 3 opciones, solo una es correcta.<br>Al final veras tu calificacion y las respuestas correctas.</p><button class="btn btn-primary" onclick="startExam()">Comenzar Examen</button></div>`}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function startExam(){
+examQs=shuffle([...Q]).slice(0,20).map(x=>{const opts=shuffle([{t:x.a,ok:true},{t:x.b,ok:false},{t:x.d,ok:false}]);return{...x,opts}});
+examIdx=0;examAnswers=new Array(20).fill(null);showExamQ()}
+
+function showExamQ(){
+const q=examQs[examIdx];const sel=examAnswers[examIdx];
+let h=`<div class="exam-progress">Pregunta ${examIdx+1} de 20</div><div class="progress-bar"><div class="progress-fill" style="width:${(examIdx+1)/20*100}%"></div></div>`;
+h+=`<div class="exam-q"><div class="q-badge ${q.c}" style="display:inline-block;margin-bottom:10px">${catNames[q.c]}</div><div class="exam-q-text">${q.q}</div><div class="exam-opts">`;
+q.opts.forEach((o,i)=>{h+=`<div class="exam-opt${sel===i?' selected':''}" onclick="selectOpt(${i})">${o.t}</div>`});
+h+=`</div></div><div class="exam-nav">`;
+if(examIdx>0) h+=`<button class="btn btn-secondary" onclick="examIdx--;showExamQ()">Anterior</button>`;
+if(examIdx<19) h+=`<button class="btn btn-primary" onclick="if(examAnswers[examIdx]!==null){examIdx++;showExamQ()}else{alert('Selecciona una respuesta')}">Siguiente</button>`;
+else h+=`<button class="btn btn-primary" onclick="finishExam()">Finalizar</button>`;
+h+=`</div>`;
+document.getElementById('examArea').innerHTML=h}
+
+function selectOpt(i){examAnswers[examIdx]=i;showExamQ()}
+
+function finishExam(){
+if(examAnswers.includes(null)){alert('Responde todas las preguntas antes de finalizar');return}
+let correct=0;
+examQs.forEach((q,i)=>{if(q.opts[examAnswers[i]].ok)correct++});
+const score=(correct/20*10).toFixed(1);
+const cls=score>=8?'high':score>=6?'mid':'low';
+let h=`<div class="results-panel"><div class="score-circle ${cls}">${score}</div><div class="score-label">${correct} de 20 correctas</div><button class="btn btn-primary" onclick="startExam()">Repetir Examen</button> <button class="btn btn-secondary" onclick="showExamStart()">Volver</button></div>`;
+h+=`<div class="review-title">Revision de respuestas:</div>`;
+examQs.forEach((q,i)=>{
+const sel=examAnswers[i];const isCorrect=q.opts[sel].ok;
+h+=`<div class="exam-q" style="margin-bottom:10px"><div class="q-badge ${q.c}" style="display:inline-block;margin-bottom:6px">${catNames[q.c]}</div><div class="exam-q-text" style="font-size:.95rem">${i+1}. ${q.q}</div><div class="exam-opts">`;
+q.opts.forEach((o,j)=>{
+let c='';
+if(j===sel&&o.ok) c='correct';
+else if(j===sel&&!o.ok) c='wrong';
+else if(o.ok) c='missed';
+h+=`<div class="exam-opt ${c}" style="cursor:default;padding:10px 14px;font-size:.88rem">${o.t}</div>`});
+h+=`</div></div>`});
+document.getElementById('examArea').innerHTML=h;
+window.scrollTo({top:0,behavior:'smooth'})}
+
+renderStudy();
+</script>
+</body>
+</html>
